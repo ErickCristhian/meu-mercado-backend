@@ -1,0 +1,113 @@
+Requisitos Funcionais da API (Backend)
+
+São as regras de negócio e serviços que sustentam o aplicativo.
+
+RF-API-001 - Gerenciar Sessões
+
+A API deve permitir:
+
+Criar sessão
+Atualizar sessão
+Buscar sessão
+Finalizar sessão
+RF-API-002 - Gerenciar Produtos
+
+A API deve permitir:
+
+Criar produto
+Atualizar produto
+Buscar produto
+Listar produtos
+RF-API-003 - Normalizar Unidades
+
+A API deve converter automaticamente:
+
+1000g = 1kg
+500g = 0.5kg
+
+para cálculos consistentes.
+
+RF-API-004 - Calcular Preço Unitário
+
+A API deve calcular automaticamente:
+
+Preço por Kg
+Preço por Unidade
+Preço por Litro
+
+quando aplicável.
+
+RF-API-005 - Registrar Compras
+
+A API deve registrar compras vinculadas a:
+
+Produto
+Sessão
+Mercado
+RF-API-006 - Manter Histórico de Preços
+
+A API deve armazenar todos os preços históricos.
+
+Nenhum registro deve ser sobrescrito.
+
+RF-API-007 - Calcular Variação de Preço
+
+Ao registrar nova compra, a API deve calcular:
+
+Diferença absoluta
+Diferença percentual
+
+em relação à compra anterior.
+
+RF-API-008 - Comparar Produtos Equivalentes
+
+A API deve comparar preços utilizando a mesma unidade base.
+
+Exemplo:
+
+500g
+1kg
+1500g
+
+devem ser comparados em Kg.
+
+RF-API-009 - Gerenciar Mercados
+
+A API deve permitir:
+
+Cadastro
+Consulta
+Atualização
+
+de mercados.
+
+RF-API-010 - Consolidar Estatísticas
+
+A API deve gerar:
+
+Total gasto por sessão
+Total gasto por mercado
+Total gasto por categoria
+RF-API-011 - Gerar Histórico de Evolução
+
+A API deve retornar os dados necessários para gráficos.
+
+RF-API-012 - Copiar Sessão Anterior
+
+A API deve criar uma nova sessão utilizando os itens de uma sessão anterior.
+
+RF-API-013 - Identificar Menor Preço Histórico
+
+A API deve localizar:
+
+Menor preço já registrado
+Mercado correspondente
+Data da compra
+RF-API-014 - Identificar Maior Aumento
+
+A API deve identificar:
+
+Produto com maior aumento
+Produto com maior redução
+
+dentro do período consultado.

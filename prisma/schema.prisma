@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Market {
+  id        String     @id @default(uuid())
+  name      String
+  purchases Purchase[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("markets")
+}
+
+model Session {
+  id         String     @id @default(uuid())
+  name       String?
+  date       DateTime   @default(now())
+  totalSpent Float      @default(0)
+  purchases  Purchase[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@map("sessions")
+}
+
+model Product {
+  id        String     @id @default(uuid())
+  name      String
+  baseUnit  String     @default("kg") // e.g., kg, un, l
+  purchases Purchase[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("products")
+}
+
+model Purchase {
+  id            String   @id @default(uuid())
+  productId     String
+  sessionId     String
+  marketId      String
+  
+  price         Float
+  quantity      Float
+  unit          String   // g, kg, l, ml, un
+  unitPrice     Float    // calculated price per base unit (e.g. per kg)
+  
+  product       Product  @relation(fields: [productId], references: [id])
+  session       Session  @relation(fields: [sessionId], references: [id])
+  market        Market   @relation(fields: [marketId], references: [id])
+  
+  createdAt     DateTime @default(now())
+
+  @@map("purchases")
+}
